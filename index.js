@@ -967,6 +967,20 @@ const findProduct = (products, id) => {
 const foundAMatch = findProduct(products, 3);
 console.log(foundAMatch);
 
+//calculations into different Functions
+
+const calculateSubtotal = (price, quantity) => {
+  return price * quantity;
+};
+
+const calculateDiscount = (subtotal, discountRate) => {
+  return subtotal * discountRate;
+};
+
+const calculateFinalPrice = (subtotal, discount) => {
+  return subtotal - discount;
+};
+
 
 //default parameters
 function greetCustomer(name="Customer") {
@@ -1037,3 +1051,62 @@ console.log(calculateOverallTotal(450, 670, 100, 300, 543));
  };
 
  console.log(calculateAverage(4, 5));
+
+//Global scope
+
+const storeName = "Jungle House";
+
+function displayStoreName() {
+  return storeName;
+}
+
+console.log(displayStoreName());
+console.log(storeName);
+
+//Funtion scope
+function createOrder() {
+  const customerName = "Peter";
+  const quantity = 3;
+
+  return {
+    customerName,
+    quantity
+  };
+}
+
+const order = createOrder();
+
+console.log(order.customerName); // Peter
+// console.log(customerName); ReferenceError
+
+
+//scope chain
+const newStoreName = "Jungle House";
+
+function displayStore() {
+  const category = "Indoor Plants";
+
+  function displayCategory() {
+    const product = "Monstera";
+
+    console.log(product);
+    console.log(category);
+    console.log(newStoreName);
+  }
+
+  displayCategory();
+}
+
+displayStore();
+
+//Inner and outer scope
+
+function displayStore() {
+  function displayCategory() {
+    const product = "Monstera";
+  }
+
+  displayCategory();
+
+  // console.log(product);  ReferenceError
+}
