@@ -1129,3 +1129,36 @@ const counter = createCounter();
 console.log(counter()); // 1
 console.log(counter()); // 2
 console.log(counter()); // 3
+
+//closures
+
+function createCounter() {
+  let count = 0;
+
+  function increment() {
+    count++;
+    return count;
+  }
+
+  return increment;
+}
+
+const counters = createCounter();
+
+console.log(counters()); // 1
+console.log(counters()); // 2
+console.log(counters()); // 3
+
+//High Order Functions
+
+//Discount calculat
+
+const createDiscountCalculator = (discountRate) => {
+  return (price) => {
+    return price - (price * discountRate);
+  };
+};
+
+const newDiscount = createDiscountCalculator(0.10);
+
+console.log(newDiscount(500));
